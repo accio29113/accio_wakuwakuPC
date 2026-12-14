@@ -1,5 +1,14 @@
 'use strict';
 
+// 選んだ範囲の前後の空白（ダブルクリックで入りやすい）は ぶんには数えない
+function trimSel(el){
+  let s = el.selectionStart, e = el.selectionEnd;
+  const v = el.value;
+  while (s < e && /\s/.test(v[s])) s++;
+  while (e > s && /\s/.test(v[e - 1])) e--;
+  return [s, e];
+}
+
 const dragMarks = [
   ['★', 'ほし'], ['♥', 'ハート'], ['●', 'まる'],
   ['▲', 'さんかく'], ['◆', 'ひしがた']
@@ -12,9 +21,9 @@ function dragRound(){
   showQuestion(mark[0] + ' ' + mark[1], 'の はこまで はこぼう！');
   $('playfield').innerHTML =
     '<div class="drag-board"><div class="drag-start"><div id="drag-card" aria-label="' + mark[1] +
-    'の カード">' + mark[0] + '</div></div><div class="drop-boxes">' +
+    'の カード">' + ms(mark[0]) + '</div></div><div class="drop-boxes">' +
     targets.map(([icon, name]) => '<div class="drop-box" data-mark="' + name + '"><span aria-hidden="true">' +
-      icon + '</span><small>' + name + '</small></div>').join('') + '</div></div>';
+      ms(icon) + '</span><small>' + name + '</small></div>').join('') + '</div></div>';
   const card = $('drag-card');
   let pointer = null;
   let startX, startY;
@@ -82,13 +91,26 @@ function selectionRound(){
   const source = $('selection-source');
   source.value = original;
   // Match the exact span, even when several characters have the same appearance.
-  const correctSpan = () => source.selectionStart === before.length &&
-    source.selectionEnd === before.length + word.length;
+  const correctSpan = () => {
+    const [s, e] = trimSel(source);
+    return s === before.length && e === before.length + word.length;
+  };
   const active = () => run && !run.locked && !run.paused;
 
   if (!copying) {
     source.addEventListener('keydown', event => {
-      if (!active() || (event.key !== 'Delete' && !(event.key === 'Backspace' && /Mac/.test(navigator.platform)))) return;
+      if (!active()) return;
+      if (event.isComposing || event.keyCode === 229 || event.key === 'Process') {
+        $('feedback').innerHTML = '「<ruby>半角英数<rt>はんかくえいすう</rt></ruby>」に かえてから、キーを おしてね。';
+        return;
+      }
+      const mac = /Mac|iPhone|iPad/.test(navigator.platform);
+      if (event.key === 'Backspace' && !mac) {
+        event.preventDefault();
+        $('feedback').textContent = 'この もんだいは Delete キーで けそう。';
+        return;
+      }
+      if (event.key !== 'Delete' && !(event.key === 'Backspace' && mac)) return;
       event.preventDefault();
       if (!correctSpan()) return miss();
       source.setRangeText('', before.length, before.length + word.length, 'start');
@@ -118,7 +140,7 @@ function selectionRound(){
   target.addEventListener('paste', event => {
     event.preventDefault();
     if (!active()) return;
-    if (!copied || event.clipboardData?.getData('text/plain') !== word) return miss();
+    if (!copied || (event.clipboardData?.getData('text/plain') || '').trim() !== word) return miss();
     target.value = word;
     target.readOnly = true;
     success('コピーした もじを はりつけられたね！', target);

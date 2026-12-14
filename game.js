@@ -2,21 +2,21 @@
 const $ = id => document.getElementById(id);
 const app = $('app');
 const games = [
-  ['ふうせんポン！','ねらって クリック','🎈','pink','ふうせんに あわせて、クリックしよう。'],
-  ['どうぶつタッチ！','みつけて カーソルを あわせる','🐰','mint','おだいの どうぶつを みつけよう。'],
-  ['キーボードたんけん！','おなじ キーを さがして おす','⌨','blue','ひょうじされた もじと おなじ キーを おそう。']
+  ['ふうせんポン！','ねらって クリック',ic('balloon'),'pink','ふうせんに あわせて、クリックしよう。'],
+  ['どうぶつタッチ！','みつけて カーソルを あわせる',ic('rabbit'),'mint','おだいの どうぶつを みつけよう。'],
+  ['キーボードたんけん！','おなじ キーを さがして おす',ic('key_a'),'blue','ひょうじされた もじと おなじ キーを おそう。']
 ,
-  ['ドラッグ＆ドロップ','つかんで はこぶ','🧺','yellow','カードを おしたまま はこんで、おなじ マークの はこで はなそう。'],
-  ['えらんで デリート','えらんだ もじを けす','⌫','lilac','おだいの もじを ドラッグして えらび、Delete キーで けそう。'],
-  ['コピー＆ペースト','えらんで うつす','📋','peach','おだいの もじを ドラッグして えらび、コピーして したの わくに はりつけよう。'],
-  ['ダブルクリックでひらこう！','すばやく 2かい クリック','🎁','yellow','はこの おなじ ばしょを、トントンと 2かい クリックしよう。'],
-  ['スクロールでさがそう！','ホイールで うごかして さがす','🔍','mint','わくの なかで ホイールを まわして、おだいの どうぶつを さがそう。'],
-  ['おかいものミッション！','チェックして えらぶ','🛒','peach','おだいの しなものに チェックを つけて、「これでOK！」を おそう。チャレンジでは かずも えらぼう。']
+  ['ドラッグ＆ドロップ','つかんで はこぶ',ic('basket'),'yellow','カードを おしたまま はこんで、おなじ マークの はこで はなそう。'],
+  ['えらんで デリート','えらんだ もじを けす',ic('key_del'),'lilac','おだいの もじを ドラッグして えらび、Delete キーで けそう。'],
+  ['コピー＆ペースト','えらんで うつす',ic('clipboard'),'peach','おだいの もじを ドラッグして えらび、コピーして したの わくに はりつけよう。'],
+  ['ダブルクリックでひらこう！','すばやく 2かい クリック',ic('gift'),'yellow','はこの おなじ ばしょを、トントンと 2かい クリックしよう。'],
+  ['スクロールでさがそう！','ホイールで うごかして さがす',ic('magnifier'),'mint','わくの なかで ホイールを まわして、おだいの どうぶつを さがそう。'],
+  ['おかいものミッション！','チェックして えらぶ',ic('cart'),'peach','おだいの しなものに チェックを つけて、「これでOK！」を おそう。チャレンジでは かずも えらぼう。']
 ,
-  ['ぴったりサイズにしよう！','てんを つかんで おおきさを かえる','📐','blue','しろい てんを おしたまま うごかして、てんせんの わくに あわせよう。よこ・たて・かどの れんしゅうが できるよ。']
+  ['ぴったりサイズにしよう！','てんを つかんで おおきさを かえる',ic('ruler'),'blue','しろい てんを おしたまま うごかして、てんせんの わくに あわせよう。よこ・たて・かどの れんしゅうが できるよ。']
 ,
-  ['けしても、もどせる！','Ctrl と Z で もとにもどす','↩','mint','もじを けしたら、Ctrl を おしたまま Z を おして もどそう。Mac は ⌘ と Z だよ。'],
-  ['もじのおなおし！','Backspace と Delete を つかう','📝','pink','カーソルの まえは Backspace、うしろは Delete で けせるよ。みほんと おなじに なおそう。']
+  ['けしても、もどせる！','Ctrl と Z で もとにもどす',ic('key_z'),'mint','もじを けしたら、Ctrl を おしたまま Z を おして もどそう。Mac は ⌘ と Z だよ。'],
+  ['もじのおなおし！','Backspace と Delete を つかう',ic('memo'),'pink','カーソルの まえは Backspace、うしろは Delete で けせるよ。みほんと おなじに なおそう。']
 
 
 ];
@@ -54,8 +54,8 @@ const words = [
   'EGG', 'PIE', 'JAM', 'CAKE', 'MILK', 'RICE', 'SOUP', 'PLUM', 'PEAR', 'CORN',
   'BUS', 'CAR', 'CUP', 'HAT', 'KEY', 'BOX', 'BED', 'BAG', 'BOOK', 'KITE'
 ];
-const animals = [['うさぎ','🐰'],['ねこ','🐱'],['いぬ','🐶'],['くま','🐻'],['きつね','🦊'],['ぱんだ','🐼'],['ひよこ','🐤'],['こあら','🐨']];
-const colors = ['#ef92b6','#a898eb','#6bbadc','#72c5aa','#efb173'];
+const animals = [['うさぎ',ic('rabbit')],['ねこ',ic('cat')],['いぬ',ic('dog')],['くま',ic('bear')],['きつね',ic('fox')],['ぱんだ',ic('panda')],['ひよこ',ic('chick')],['こあら',ic('koala')]];
+const colors = ['#f4a9b8','#b9a7e8','#9cc3e0','#a9d3b0','#f4c79a'];
 const shuffle = items => {
   const result = [...items];
   for(let i=result.length-1;i>0;i--){
@@ -122,7 +122,7 @@ function view(name,html){
 }
 function home(focus=false){
   stop();
-  view('home','<section class="hero"><span class="spark" aria-hidden="true">✦</span><span class="spark" aria-hidden="true">✧</span><span class="badge">マウス ＋ キーボード</span><h1 tabindex="-1">わくわく！パソコンれんしゅう</h1><p>マウスとキーボードで あそぼう！</p></section><h2 class="sectiontitle">どれで あそぶ？</h2><div class="cards">'+games.map(([name,description,icon,color],i)=>'<button class="card" data-game="'+i+'"><span class="art '+color+'" aria-hidden="true">'+icon+'</span><strong>'+name+'</strong><span>'+description+'</span><span class="play">あそぶ →</span></button>').join('')+'</div>');
+  view('home','<section class="hero"><span class="spark" aria-hidden="true">✦</span><span class="spark" aria-hidden="true">✧</span><span class="badge">マウス ＋ キーボード</span><h1 tabindex="-1">わくわく！パソコンれんしゅう</h1><p>マウスとキーボードで あそぼう！</p><div class="mascots" aria-hidden="true">'+[0,1,2,3,4,5,6,7].map(i=>mascot('mascot',i)).join('')+'</div></section><h2 class="sectiontitle">どれで あそぶ？</h2><div class="cards">'+games.map(([name,description,icon,color],i)=>'<button class="card" data-game="'+i+'"><span class="art '+color+'" aria-hidden="true">'+icon+'</span><strong>'+name+'</strong><span>'+description+'</span><span class="play">あそぶ →</span></button>').join('')+'</div>');
   app.querySelectorAll('[data-game]').forEach(button=>button.onclick=()=>{
     game=Number(button.dataset.game); level=0; course='letters'; setup();
   });
@@ -223,7 +223,7 @@ function success(message,target){
     const effect=document.createElement('span');
     effect.className='effect';
     effect.setAttribute('aria-hidden','true');
-    effect.textContent=pick(opt('motion')===1?['🌟','🌸','✨','✦']:['✦','☆','❀']);
+    effect.innerHTML=ic(pick(opt('motion')===1?['sparkle','flower','star0','heart0']:['sparkle','star0','flower']));
     const field=$('playfield');
     field.style.position='relative';
     const bounds=field.getBoundingClientRect(), spot=target?.getBoundingClientRect();
@@ -266,6 +266,7 @@ function balloon(){
   const color=pick(colors.filter(c=>c!==run.last));
   run.last=color;
   target.style.setProperty('--color',color);
+  target.innerHTML=ic('bface');
   let x=Math.random(),y=Math.random(),vx=pick([-1,1]),vy=pick([-1,1]),last=performance.now();
   const speed=level===2?[.11,.055,.2,0][opt('speed')]:0;
   const position=()=>{
@@ -411,7 +412,7 @@ function finish(reason){
   stop();
   const clear=reason==='clear';
   const title=clear?'やったね！':reason==='trial'?'おためし できたね！':reason==='time'?'じかんに なったよ':'ここまで あそんだね';
-  view('result','<section class="panel result"><div class="sticker" aria-hidden="true">'+(clear?'🐻 ⭐':'🌷')+'</div><h1 tabindex="-1">'+title+'</h1><p>'+(clear?'さいごまで がんばったね！ ほしの シールを ゲット！':'じぶんの ペースで、また あそぼう。')+'</p><p>'+games[game][0]+' ／ '+levels[level]+'</p>'+scoreSummary+'<p>できたかいすう <strong>'+successes+'</strong>　ちょうせんしたかいすう <strong>'+attempts+'</strong></p><div class="row" style="justify-content:center">'+(trial?'<button class="primary" id="real">はじめる</button>':'')+'<button class="'+(trial?'':'primary')+'" id="again">もういちど</button><button id="change">むずかしさを えらぶ</button><button id="other">ほかのゲームであそぶ</button><button id="back">ホームにもどる</button></div></section>');
+  view('result','<section class="panel result"><div class="sticker" aria-hidden="true">'+(clear?mascot('mascot-big')+ic('star0'):mascot('mascot-big',7))+'</div><h1 tabindex="-1">'+title+'</h1><p>'+(clear?'さいごまで がんばったね！ ほしの シールを ゲット！':'じぶんの ペースで、また あそぼう。')+'</p><p>'+games[game][0]+' ／ '+levels[level]+'</p>'+scoreSummary+'<p>できたかいすう <strong>'+successes+'</strong>　ちょうせんしたかいすう <strong>'+attempts+'</strong></p><div class="row" style="justify-content:center">'+(trial?'<button class="primary" id="real">はじめる</button>':'')+'<button class="'+(trial?'':'primary')+'" id="again">もういちど</button><button id="change">むずかしさを えらぶ</button><button id="other">ほかのゲームであそぶ</button><button id="back">ホームにもどる</button></div></section>');
   if($('real')) $('real').onclick=()=>start();
   $('again').onclick=()=>start(trial);
   $('change').onclick=()=>setup();

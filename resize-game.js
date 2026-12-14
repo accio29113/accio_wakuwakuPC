@@ -11,7 +11,7 @@ function resizeRound(){
     'を てんせんに あわせよう！');
   $('playfield').innerHTML='<p class="note">しろい てんに あわせて、やじるしが かわったら ドラッグ。あわせたら はなそう！</p>'+
     '<div class="resize-arena" id="resize-arena"><div class="resize-target" id="resize-target" aria-hidden="true"></div>'+
-    '<div class="resize-shape" id="resize-shape"><span class="resize-face" aria-hidden="true">☺</span>'+
+    '<div class="resize-shape" id="resize-shape"><span class="resize-face" aria-hidden="true">'+ic('smile')+'</span>'+
     '<div id="resize-handle" class="resize-handle resize-'+direction+'" role="img" aria-label="ドラッグする しろい てん" style="--handle-size:'+handleSize+'px"></div></div></div>';
   const arena=$('resize-arena'),shape=$('resize-shape'),target=$('resize-target'),handle=$('resize-handle');
   const currentRun=run;

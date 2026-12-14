@@ -22,6 +22,11 @@ function undoRound(){
   const input=$('undo-text');
   let stage=level===2?'insert':'delete';
   const history=[];
+  let good=original, keep=[0,0];
+  input.addEventListener('compositionstart',()=>{keep=[input.selectionStart,input.selectionEnd];});
+  input.addEventListener('input',()=>{
+    if(active()&&input.value!==good){input.value=good;input.setSelectionRange(keep[0],keep[1]);}
+  });
   input.value=original;
   input.focus({preventScroll:true});
   if(level===0) input.setSelectionRange(3,3+word.length);
@@ -34,7 +39,11 @@ function undoRound(){
   function save(){history.push({value:input.value,start:input.selectionStart,end:input.selectionEnd});}
   input.onkeydown=event=>{
     if(!active()) return;
-    if((event.ctrlKey||event.metaKey)&&event.key.toLowerCase()==='z'){
+    if(event.isComposing||event.keyCode===229||event.key==='Process'){
+      $('text-help').innerHTML='「<ruby>半角英数<rt>はんかくえいすう</rt></ruby>」に かえてから、キーを おしてね。';
+      return;
+    }
+    if((event.ctrlKey||event.metaKey)&&!event.shiftKey&&event.key.toLowerCase()==='z'){
       event.preventDefault();
       if(event.repeat) return;
       if(stage!=='undo'||!history.length){
@@ -44,6 +53,7 @@ function undoRound(){
       const previous=history.pop();
       input.value=previous.value;
       input.setSelectionRange(previous.start,previous.end);
+      good=input.value;
       if(history.length===0 && input.value===original) success('もとの もじに もどせたね！',input);
       else $('text-help').textContent='ひとつ もどったよ！ もう 1かい '+chord+'。';
       return;
@@ -51,16 +61,22 @@ function undoRound(){
     if(stage==='insert'&&event.key.toUpperCase()==='X'&&!event.ctrlKey&&!event.metaKey&&!event.altKey){
       event.preventDefault();
       if(input.selectionStart!==original.length || input.selectionEnd!==original.length){miss();return;}
-      save();input.setRangeText('X',input.selectionStart,input.selectionEnd,'end');
+      save();input.setRangeText('X',input.selectionStart,input.selectionEnd,'end');good=input.value;
       stage='delete';prompt();return;
+    }
+    if(stage==='delete'&&event.key==='Backspace'&&!mac){
+      event.preventDefault();
+      $('text-help').textContent='この もんだいは Delete キーで けそう。';
+      return;
     }
     const deleteKey=event.key==='Delete'||(mac&&event.key==='Backspace');
     if(stage==='delete'&&deleteKey){
       event.preventDefault();
-      if(input.selectionStart!==3||input.selectionEnd!==3+word.length){
+      const [ss,se]=trimSel(input);
+      if(ss!==3||se!==3+word.length){
         miss();$('text-help').textContent='「'+word+'」だけを ドラッグして えらぼう。';return;
       }
-      save();input.setRangeText('',input.selectionStart,input.selectionEnd,'start');
+      save();input.setRangeText('',3,3+word.length,'start');good=input.value;
       stage='undo';prompt();$('text-help').textContent='けせたね！ '+chord+' で もどそう。';
     }
   };
@@ -84,7 +100,16 @@ function repairRound(){
   input.focus({preventScroll:true});
   const initial=level===0?index+(required==='Backspace'?1:0):original.length;
   input.setSelectionRange(initial,initial);
+  let keep=[0,0];
+  input.addEventListener('compositionstart',()=>{keep=[input.selectionStart,input.selectionEnd];});
+  input.addEventListener('input',()=>{
+    if(active()&&input.value!==original){input.value=original;input.setSelectionRange(keep[0],keep[1]);}
+  });
   input.onkeydown=event=>{
+    if(active()&&(event.isComposing||event.keyCode===229||event.key==='Process')){
+      $('text-help').innerHTML='「<ruby>半角英数<rt>はんかくえいすう</rt></ruby>」に かえてから、キーを おしてね。';
+      return;
+    }
     if(!active()||!['Backspace','Delete'].includes(event.key)) return;
     event.preventDefault();
     if(input.selectionStart!==input.selectionEnd){

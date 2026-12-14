@@ -1,22 +1,23 @@
 'use strict';
 
 const shopItems = [
-  {name:'りんご', icon:'🍎'},
-  {name:'ぎゅうにゅう', icon:'🥛'},
-  {name:'パン', icon:'🍞'},
-  {name:'バナナ', icon:'🍌'},
-  {name:'にんじん', icon:'🥕'},
-  {name:'たまご', icon:'🥚'},
-  {name:'おにぎり', icon:'🍙'},
-  {name:'いちご', icon:'🍓'}
+  {name:'りんご', icon:ic('apple')},
+  {name:'ぎゅうにゅう', icon:ic('milk')},
+  {name:'パン', icon:ic('bread')},
+  {name:'バナナ', icon:ic('banana')},
+  {name:'にんじん', icon:ic('carrot')},
+  {name:'たまご', icon:ic('egg')},
+  {name:'おにぎり', icon:ic('onigiri')},
+  {name:'いちご', icon:ic('strawberry')}
 ];
 
 function shoppingRound(){
   const choices=shuffle(shopItems).slice(0,level===0?3:5);
   const wanted=shuffle(choices).slice(0,level===0?1:2)
     .map(item=>({item,quantity:level===2?1+Math.floor(Math.random()*3):1}));
-  showQuestion(wanted.map(({item,quantity})=>item.icon+' '+item.name+(level===2?' '+quantity+'こ':'')).join(' と '),
+  showQuestion(wanted.map(({item,quantity})=>item.name+(level===2?' '+quantity+'こ':'')).join(' と '),
     'を えらんでね！');
+  $('question-target').innerHTML=wanted.map(({item,quantity})=>item.icon+' '+item.name+(level===2?' '+quantity+'こ':'')).join(' と ');
   $('playfield').innerHTML='<form id="shopping-form"><div class="shopping-grid">'+choices.map((item,index)=>
     '<div class="shopping-item"><div class="shopping-choice">'+
     '<input type="checkbox" id="shop-'+index+'" name="item" value="'+index+'" aria-labelledby="shop-name-'+index+'">'+

@@ -3,7 +3,7 @@
 function doubleClickRound(){
   showQuestion('プレゼントの はこ', 'を トントンと 2かい クリックしよう！');
   const size = [[140,115,90][level],155,120,90][opt('size')];
-  $('playfield').innerHTML='<div class="arena gift-arena"><button id="gift" aria-label="プレゼントの はこ" style="width:'+size+'px;height:'+size+'px">🎁</button></div>';
+  $('playfield').innerHTML='<div class="arena gift-arena"><button id="gift" aria-label="プレゼントの はこ" style="width:'+size+'px;height:'+size+'px">'+ic('gift')+'</button></div>';
   const gift=$('gift');
   const interval=[[1000,700,450][level],1000,700,450][opt('doubleClick')];
   const currentRun=run;
@@ -14,7 +14,7 @@ function doubleClickRound(){
     const now=performance.now();
     if(first && now-first.time<=interval && Math.hypot(event.clientX-first.x,event.clientY-first.y)<=14){
       first=null;
-      gift.textContent='🎉';
+      gift.innerHTML=ic('gift_open');
       success('トントンと ひらけたね！',gift);
       return;
     }
@@ -32,7 +32,8 @@ function doubleClickRound(){
 function scrollRound(){
   const answer=pick(animals.filter(item=>item!==run.last));
   run.last=answer;
-  showQuestion(answer[1]+' '+answer[0]+'さん', 'を スクロールして さがそう！');
+  showQuestion(answer[0]+'さん', 'を スクロールして さがそう！');
+  $('question-target').insertAdjacentHTML('afterbegin',answer[1]+' ');
   const count=[8,12,16][level];
   const list=Array.from({length:count},()=>pick(animals.filter(item=>item!==answer)));
   const answerIndex=2+Math.floor(Math.random()*(count-3));
